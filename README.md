@@ -136,7 +136,7 @@ los incluidos.
 Descarga el `.vsix` desde Releases y ejecuta:
 
 ```
-code --install-extension masm-dosbox-run-0.1.0.vsix
+code --install-extension masm-dosbox-run-0.0.9.vsix
 ```
 
 ## 📝 Pendientes

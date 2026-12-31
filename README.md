@@ -7,13 +7,24 @@ ensamblador 8086 (MASM) dentro de DOSBox con un solo botón.
 
 ## Por qué la hice
 
-Usaba una extensión de VS Code para correr
-mis programas, pero en mi equipo dejó de abrir DOSBox y fallaba a cada
-rato. Terminé abriendo DOSBox a mano y escribiendo `masm`, `link` y el
-nombre del programa cada vez que cambiaba algo.
+Cuando llevé ensamblador usaba la extensión
+[MASM/TASM](https://marketplace.visualstudio.com/items?itemName=xsro.masm-tasm).
+Me gustaba lo cómoda que era: clic derecho, **Run ASM code**, y solita
+abría DOSBox con el resultado.
 
-Quería un botón que hiciera todo eso, pero sin esconder los pasos, para
-seguir viendo qué pasa entre el `.asm` y el `.exe`.
+Pero tenía dos problemas para mí:
+
+- No me dejaba a la mano el `.obj` y el `.exe`, y a veces el profesor
+  me los pedía.
+- A veces dejaba de funcionar de la nada. Entonces me
+  tocaba abrir DOSBox y escribir los comandos a mano.
+
+Ya no llevo la materia, pero me quedé con ganas de una extensión que:
+
+- Ejecute el programa en segundos, con un botón directo en la pantalla.
+- Me entregue el `.obj` y el `.exe`, porque también son útiles.
+- No esconda lo que pasa por debajo: qué comandos usa DOSBox para crear
+  el `.obj` y el `.exe`, y cómo se ejecuta el programa.
 
 ## En qué me inspiré
 

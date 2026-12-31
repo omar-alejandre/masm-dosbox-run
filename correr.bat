@@ -1,11 +1,14 @@
 @echo off
 cls
+echo [0] C: = tu programa, D: = MASM y LINK
 echo [1] masm prog.asm;
-masm prog.asm;
+masm prog.asm; > masm.txt
+type masm.txt
 if not exist prog.obj goto error
 echo.
 echo [2] link prog.obj;
-link prog.obj;
+link prog.obj; > link.txt
+type link.txt
 if not exist prog.exe goto error
 echo [3] prog.exe
 prog.exe

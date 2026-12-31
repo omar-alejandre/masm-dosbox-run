@@ -2,7 +2,7 @@
   "name": "masm-dosbox-run",
   "displayName": "MASM DOSBox Run",
   "description": "Compila y ejecuta programas MASM en DOSBox con un clic",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "publisher": "omar-alejandre",
   "engines": { "vscode": "^1.80.0" },
   "main": "./extension.js",

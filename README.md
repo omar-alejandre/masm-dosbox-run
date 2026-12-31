@@ -1,7 +1,7 @@
 # MASM DOSBox Run
 
 Extensión de VS Code para compilar y ejecutar programas en
-ensamblador 8086 (MASM) dentro de DOSBox con un solo botón.
+ensamblador 8086 (MASM) dentro de DOSBox con un solo botón de run.
 
 <p align="center">
   <img src="img/demo.png" alt="Ejecución sin cambios" width="600">
@@ -31,7 +31,7 @@ Ya no llevo la materia, pero me quedé con ganas de una extensión que:
 ## En qué me inspiré
 
 - [C/C++ Compile Run](https://marketplace.visualstudio.com/items?itemName=danielpinto8zz6.c-cpp-compile-run):
-  la carpeta `output/` y no recompilar si el código no cambió.
+  crea la carpeta `output/` y dentro pone el ejecutable, no recompilar si el código no cambió.
 - [MASM/TASM](https://marketplace.visualstudio.com/items?itemName=xsro.masm-tasm):
   ejecutar ensamblador en DOSBox desde VS Code.
 
@@ -45,7 +45,7 @@ Ya no llevo la materia, pero me quedé con ganas de una extensión que:
 
 ## Cómo se ve
 
-Al darle al botón se abre DOSBox y muestra cada paso. Cuando lo cierras,
+Al darle al botón de run se abre DOSBox y muestra cada paso. Cuando lo cierras,
 los pasos se quedan en la terminal de VS Code:
 
 ```
@@ -78,7 +78,7 @@ Guardado en: /home/omar/Documentos/ensamblador/output/suma
 
 ### Con cambios y sin cambios
 
-No vuelve a compilar, solo ejecuta el `.exe` que ya existe:
+No vuelve a compilar si no hay cambios en el programa, solo ejecuta el `.exe` que ya existe:
 
 <table>
   <tr>
@@ -108,6 +108,7 @@ code --install-extension masm-dosbox-run-0.1.0.vsix
 
 - [ ] Subrayar la línea del error en el editor
 - [ ] Soporte para Windows
+- [ ] aclarar que se tiene que instalar Dosbox de una forma o otra
 
 ## Créditos
 

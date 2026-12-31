@@ -28,7 +28,7 @@
         "masmDosbox.herramientas": {
           "type": "string",
           "default": "",
-          "description": "Ruta completa de la carpeta que contiene masm/MASM.EXE y masm/LINK.EXE"
+          "description": "Ruta completa de la carpeta que contiene MASM.EXE y LINK.EXE. Vacía usa los incluidos."
         }
       }
     }

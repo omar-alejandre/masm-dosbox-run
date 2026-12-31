@@ -14,7 +14,7 @@ function activate(context) {
 
     // Usa la ruta de la configuración; si está vacía, las incluidas
     const config = vscode.workspace.getConfiguration('masmDosbox').get('herramientas');
-    const herramientas = config || path.join(context.extensionPath, 'herramientas');
+    const herramientas = config || path.join(context.extensionPath, 'herramientas', 'masm');
 
     // Guarda solo si hay cambios
     if (documento.isDirty) await documento.save();

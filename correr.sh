@@ -1,5 +1,5 @@
 #!/bin/bash
-# Uso: correr.sh nombre_del_programa carpeta_de_herramientas
+# Uso: correr.sh nombre_del_programa carpeta_con_masm_y_link
 
 nombre=$1
 herramientas=$2
@@ -14,8 +14,8 @@ if [ ! -f "$nombre.asm" ]; then
     exit 1
 fi
 
-if [ ! -f "$herramientas/masm/MASM.EXE" ]; then
-    echo "No encontre MASM.EXE en $herramientas/masm"
+if [ ! -f "$herramientas/MASM.EXE" ]; then
+    echo "No encontre MASM.EXE en $herramientas"
     exit 1
 fi
 
@@ -23,7 +23,7 @@ mkdir -p "$salida"
 tmp=$(mktemp -d)                    # carpeta temporal, será C:
 
 # Lee la versión que viene escrita dentro de MASM.EXE
-grep -a -o "Macro Assembler Version [0-9.]*" "$herramientas/masm/MASM.EXE" | head -1
+grep -a -o "Macro Assembler Version [0-9.]*" "$herramientas/MASM.EXE" | head -1
 
 if [ "$nombre.asm" -nt "$exe" ]; then
     echo "Hay cambios: compilando"
@@ -41,7 +41,7 @@ fi
 dosbox -version | grep -m1 "DOSBox version" | sed 's/, /\n/'
 
 dosbox -c "mount c \"$tmp\"" -c "mount d \"$herramientas\"" \
-       -c 'set PATH=Z:\;D:\MASM;D:\TASM;D:\EXTRAS' -c "c:" -c "cls" -c "$orden" \
+       -c 'set PATH=Z:\;D:\' -c "c:" -c "cls" -c "$orden" \
        > /dev/null
 
 # Al cerrar DOSBox, guarda el resultado con su nombre completo

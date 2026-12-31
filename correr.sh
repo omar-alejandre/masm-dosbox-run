@@ -7,6 +7,7 @@ aqui=$(dirname "$(realpath "$0")")  # carpeta donde vive este script
 salida="output/$nombre"
 exe="$salida/$nombre.exe"
 obj="$salida/$nombre.obj"
+err="$salida/$nombre.err"
 
 if [ ! -f "$nombre.asm" ]; then
     echo "No existe $nombre.asm"
@@ -26,7 +27,7 @@ grep -a -o "Macro Assembler Version [0-9.]*" "$herramientas/masm/MASM.EXE" | hea
 
 if [ "$nombre.asm" -nt "$exe" ]; then
     echo "Hay cambios: compilando"
-    rm -f "$exe" "$obj"
+    rm -f "$exe" "$obj" "$err"
     cp "$nombre.asm" "$tmp/PROG.ASM"
     # Copia el .bat y cambia la palabra RUTA por la ruta real
     sed "s|RUTA|$PWD/$nombre.asm|" "$aqui/correr.bat" > "$tmp/CORRER.BAT"
@@ -64,6 +65,11 @@ if [ "$orden" = "correr" ]; then
         echo "[3] $nombre.exe"
         echo
         echo "Guardado en: $PWD/$salida"
+    fi
+
+    # Si hubo errores, guárdalos para que la extensión los subraye
+    if grep -qsE "(error|warning) A[0-9]+|Open procedures" "$tmp/MASM.TXT"; then
+        tr -d '\r' < "$tmp/MASM.TXT" | sed "s/^prog\.asm/$nombre.asm/" > "$err"
     fi
 fi
 rm -rf "$tmp"

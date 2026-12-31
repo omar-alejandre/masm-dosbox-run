@@ -80,7 +80,16 @@ Guardado en: /home/omar/Documentos/ensamblador/output/suma
 
 No vuelve a compilar, solo ejecuta el `.exe` que ya existe:
 
-![Ejecución sin cambios](img/sin-cambios.png)
+<table>
+  <tr>
+    <th>Con cambios</th>
+    <th>Sin cambios</th>
+  </tr>
+  <tr>
+    <td><img src="img/caracter.png" alt="Compilando con cambios" width="420"></td>
+    <td><img src="img/sin-cambios.png" alt="Ejecución sin cambios" width="420"></td>
+  </tr>
+</table>
 
 ## Requisitos
 

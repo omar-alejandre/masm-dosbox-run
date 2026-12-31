@@ -3,7 +3,9 @@
 Extensión de VS Code para compilar y ejecutar programas en
 ensamblador 8086 (MASM) dentro de DOSBox con un solo botón.
 
-![Demostración](img/demo.png)
+<p align="center">
+  <img src="img/demo.png" alt="Ejecución sin cambios" width="600">
+</p>
 
 ## Por qué la hice
 

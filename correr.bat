@@ -1,6 +1,6 @@
 @echo off
 cls
-echo [0] C: = tu programa, D: = MASM y LINK
+echo [0] Programa: RUTA
 echo [1] masm prog.asm;
 masm prog.asm; > masm.txt
 type masm.txt

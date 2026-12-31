@@ -28,7 +28,8 @@ if [ "$nombre.asm" -nt "$exe" ]; then
     echo "Hay cambios: compilando"
     rm -f "$exe" "$obj"
     cp "$nombre.asm" "$tmp/PROG.ASM"
-    cp "$aqui/correr.bat" "$tmp/CORRER.BAT"
+    # Copia el .bat y cambia la palabra RUTA por la ruta real
+    sed "s|RUTA|$PWD/$nombre.asm|" "$aqui/correr.bat" > "$tmp/CORRER.BAT"
     orden="correr"
 else
     echo "Sin cambios: solo se ejecuta"
@@ -36,9 +37,11 @@ else
     orden="prog.exe"
 fi
 
+dosbox -version | grep -m1 "DOSBox version"
+
 dosbox -c "mount c \"$tmp\"" -c "mount d \"$herramientas\"" \
        -c 'set PATH=Z:\;D:\MASM;D:\TASM;D:\EXTRAS' -c "c:" -c "cls" -c "$orden" \
-        2>&1 | grep --line-buffered -vE "^(SHELL|ALSA|MIDI|CONFIG):"
+       > /dev/null
 
 # Al cerrar DOSBox, guarda el resultado con su nombre completo
 if [ "$orden" = "correr" ]; then
@@ -47,6 +50,7 @@ if [ "$orden" = "correr" ]; then
 
     # Repite aquí los pasos, con el nombre real del archivo
     echo "Pasos para compilar el programa:"
+    echo "[0] Programa: $PWD/$nombre.asm"
     echo "[1] masm $nombre.asm"
     [ -f "$tmp/MASM.TXT" ] && tr -d '\r' < "$tmp/MASM.TXT" | sed "s/^prog\.asm/$nombre.asm/"
     if [ -f "$tmp/LINK.TXT" ]; then

@@ -103,3 +103,5 @@ code --install-extension masm-dosbox-run-0.1.0.vsix
 - `MASM.EXE` y `LINK.EXE` vienen del repositorio
   [MS-DOS de Microsoft](https://github.com/microsoft/MS-DOS), con licencia MIT.
 - Hecha con ayuda de IA (Claude). La idea y el diseño son míos.
+- Foto del die (la pastilla de silicio que va dentro del chip) del Intel 8086: © Intel, publicada en su cuenta de X.
+  Este proyecto no está afiliado a Intel ni respaldado por ellos.

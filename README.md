@@ -96,7 +96,9 @@ No vuelve a compilar si no hay cambios en el programa, solo ejecuta el `.exe` qu
 Al cerrar DOSBox se subraya la línea con el error. Al pasar el mouse sale
 la explicación en español y, abajo, el mensaje original de MASM:
 
-<img src="img/error.png" alt="Error subrayado y explicado en español" width="500">
+<p align="center">
+  <img src="img/error.png" alt="Error subrayado y explicado en español" width="500">
+</p>
 
 > Si el error está dentro de una macro, se subraya la línea donde la
 > llamas, porque así lo reporta MASM.
@@ -104,7 +106,7 @@ la explicación en español y, abajo, el mensaje original de MASM:
 ## Usar otra versión de MASM
 
 En Settings busca `masmDosbox` y escribe la ruta completa de una carpeta
-que tenga `masm/MASM.EXE` y `masm/LINK.EXE`. Si la dejas vacía, se usan
+que tenga `MASM.EXE` y `LINK.EXE`. Si la dejas vacía, se usan
 los incluidos.
 
 ## Requisitos

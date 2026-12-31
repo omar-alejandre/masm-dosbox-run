@@ -129,7 +129,26 @@ los incluidos.
 ## 📋 Requisitos
 
 - Linux (por ahora no funciona en Windows)
-- DOSBox instalado
+- DOSBox, instalado **con el gestor de paquetes de tu distribución**:
+
+```
+sudo pacman -S dosbox    # Arch, CachyOS, Manjaro
+sudo apt install dosbox  # Debian, Ubuntu, Mint
+```
+
+Así queda en `/usr/bin`, que ya está en el `PATH`, y la extensión lo
+encuentra sola. Para comprobarlo:
+
+```
+dosbox -version
+```
+
+Si te muestra la versión, ya está listo.
+
+> Con Flatpak o Snap el comando puede ser distinto y la extensión no lo
+> encontraría.
+
+MASM y LINK ya vienen incluidos.
 
 ## 📦 Instalación
 

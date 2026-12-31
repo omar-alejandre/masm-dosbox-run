@@ -41,6 +41,45 @@ Ya no llevo la materia, pero me quedé con ganas de una extensión que:
 - Acepta nombres de más de 8 letras.
 - Guarda el `.obj` y el `.exe` en `output/nombre_del_programa/`.
 
+## Cómo se ve
+
+Al darle al botón se abre DOSBox y muestra cada paso. Cuando lo cierras,
+los pasos se quedan en la terminal de VS Code:
+
+```
+Macro Assembler Version 5.10
+Hay cambios: compilando
+DOSBox version 0.74-3
+copyright 2002-2019 DOSBox Team.
+
+===============================
+Pasos para compilar el programa:
+[0] Programa: /home/omar/Documentos/ensamblador/suma.asm
+[1] masm suma.asm
+Microsoft (R) Macro Assembler Version 5.10
+Copyright (C) Microsoft Corp 1981, 1988.  All rights reserved.
+
+  50046 + 463327 Bytes symbol space free
+
+      0 Warning Errors
+      0 Severe  Errors
+
+[2] link suma.obj
+
+Microsoft (R) Overlay Linker  Version 3.65
+Copyright (C) Microsoft Corp 1983-1988.  All rights reserved.
+
+[3] suma.exe
+
+Guardado en: /home/omar/Documentos/ensamblador/output/suma
+```
+
+### Si el código no cambió
+
+No vuelve a compilar, solo ejecuta el `.exe` que ya existe:
+
+![Ejecución sin cambios](img/sin-cambios.png)
+
 ## Requisitos
 
 - Linux (por ahora no funciona en Windows)

@@ -140,7 +140,7 @@ Así queda en `/usr/bin`, que ya está en el `PATH`, y la extensión lo
 encuentra sola. Para comprobarlo:
 
 ```
-dosbox -version
+dosbox --version
 ```
 
 Si te muestra la versión, ya está listo.

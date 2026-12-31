@@ -1,4 +1,19 @@
-# MASM DOSBox Run
+<h1 align="center">
+  <img src="img/icono-die.png" alt="Die del Intel 8086" width="90" align="absmiddle">
+  &nbsp;MASM DOSBox Run
+</h1>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/VS%20Code-Extensi%C3%B3n-007ACC" alt="Extensión de VS Code">
+  <img src="https://img.shields.io/badge/MASM-5.10-8B1A1A" alt="MASM 5.10">
+  <img src="https://img.shields.io/badge/Intel-8086-7A4A5A" alt="Intel 8086">
+  <img src="https://img.shields.io/badge/DOSBox-0.74--3-C9A227" alt="DOSBox 0.74-3">
+  <br>
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Bash-4EAA25?logo=gnubash&logoColor=white" alt="Bash">
+  <img src="https://img.shields.io/badge/Linux-CachyOS-1793D1?logo=linux&logoColor=white" alt="Linux">
+  <img src="https://img.shields.io/badge/Licencia-MIT-D4B106" alt="Licencia MIT">
+</p>
 
 Extensión de VS Code para compilar y ejecutar programas en
 ensamblador 8086 (MASM) dentro de DOSBox con un solo botón de run.
@@ -7,7 +22,7 @@ ensamblador 8086 (MASM) dentro de DOSBox con un solo botón de run.
   <img src="img/demo.png" alt="Ejecución sin cambios" width="600">
 </p>
 
-## Por qué la hice
+## 💡 Por qué la hice
 
 Cuando llevé ensamblador usaba la extensión
 [MASM/TASM](https://marketplace.visualstudio.com/items?itemName=xsro.masm-tasm).
@@ -28,14 +43,14 @@ Ya no llevo la materia, pero me quedé con ganas de una extensión que:
 - No esconda lo que pasa por debajo: qué comandos usa DOSBox para crear
   el `.obj` y el `.exe`, y cómo se ejecuta el programa.
 
-## En qué me inspiré
+## ✨ En qué me inspiré
 
 - [C/C++ Compile Run](https://marketplace.visualstudio.com/items?itemName=danielpinto8zz6.c-cpp-compile-run):
   crea la carpeta `output/` y dentro pone el ejecutable, no recompilar si el código no cambió.
 - [MASM/TASM](https://marketplace.visualstudio.com/items?itemName=xsro.masm-tasm):
   ejecutar ensamblador en DOSBox desde VS Code.
 
-## Qué hace
+## ⚙️ Qué hace
 
 - Compila, enlaza y ejecuta el `.asm` abierto.
 - Muestra cada paso y se detiene si hay errores.
@@ -43,7 +58,7 @@ Ya no llevo la materia, pero me quedé con ganas de una extensión que:
 - Acepta nombres de más de 8 letras.
 - Guarda el `.obj` y el `.exe` en `output/nombre_del_programa/`.
 
-## Cómo se usa
+## ▶️ Cómo se usa
 1. Abre un archivo `.asm`.
 2. Dale al botón ▶ **Ejecutar en DOSBox**, arriba a la derecha.
 3. Al cerrar DOSBox, los pasos se quedan en la terminal de VS Code:
@@ -76,7 +91,7 @@ Copyright (C) Microsoft Corp 1983-1988.  All rights reserved.
 Guardado en: /home/omar/Documentos/ensamblador/output/suma
 ```
 
-### Con cambios y sin cambios
+### 🔄 Con cambios y sin cambios
 
 No vuelve a compilar si no hay cambios en el programa, solo ejecuta el `.exe` que ya existe:
 
@@ -91,7 +106,8 @@ No vuelve a compilar si no hay cambios en el programa, solo ejecuta el `.exe` qu
   </tr>
 </table>
 
-### Si hay un error
+---
+### ❌ Si hay un error
 
 Al cerrar DOSBox se subraya la línea con el error. Al pasar el mouse sale
 la explicación en español y, abajo, el mensaje original de MASM:
@@ -103,18 +119,19 @@ la explicación en español y, abajo, el mensaje original de MASM:
 > Si el error está dentro de una macro, se subraya la línea donde la
 > llamas, porque así lo reporta MASM.
 
-## Usar otra versión de MASM
+---
+## 🔧 Usar otra versión de MASM
 
 En Settings busca `masmDosbox` y escribe la ruta completa de una carpeta
 que tenga `MASM.EXE` y `LINK.EXE`. Si la dejas vacía, se usan
 los incluidos.
 
-## Requisitos
+## 📋 Requisitos
 
 - Linux (por ahora no funciona en Windows)
 - DOSBox instalado
 
-## Instalación
+## 📦 Instalación
 
 Descarga el `.vsix` desde Releases y ejecuta:
 
@@ -122,11 +139,11 @@ Descarga el `.vsix` desde Releases y ejecuta:
 code --install-extension masm-dosbox-run-0.1.0.vsix
 ```
 
-## Pendientes
+## 📝 Pendientes
 - [ ] Soporte para Windows
 - [ ] aclarar que se tiene que instalar Dosbox de una forma o otra
 
-## Créditos
+## 🙌 Créditos
 
 - `MASM.EXE` y `LINK.EXE` vienen del repositorio
   [MS-DOS de Microsoft](https://github.com/microsoft/MS-DOS), con licencia MIT.

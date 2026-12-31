@@ -43,10 +43,10 @@ Ya no llevo la materia, pero me quedé con ganas de una extensión que:
 - Acepta nombres de más de 8 letras.
 - Guarda el `.obj` y el `.exe` en `output/nombre_del_programa/`.
 
-## Cómo se ve
-
-Al darle al botón de run se abre DOSBox y muestra cada paso. Cuando lo cierras,
-los pasos se quedan en la terminal de VS Code:
+## Cómo se usa
+1. Abre un archivo `.asm`.
+2. Dale al botón ▶ **Ejecutar en DOSBox**, arriba a la derecha.
+3. Al cerrar DOSBox, los pasos se quedan en la terminal de VS Code:
 
 ```
 Macro Assembler Version 5.10
@@ -91,6 +91,22 @@ No vuelve a compilar si no hay cambios en el programa, solo ejecuta el `.exe` qu
   </tr>
 </table>
 
+### Si hay un error
+
+Al cerrar DOSBox se subraya la línea con el error. Al pasar el mouse sale
+la explicación en español y, abajo, el mensaje original de MASM:
+
+<img src="img/error.png" alt="Error subrayado y explicado en español" width="500">
+
+> Si el error está dentro de una macro, se subraya la línea donde la
+> llamas, porque así lo reporta MASM.
+
+## Usar otra versión de MASM
+
+En Settings busca `masmDosbox` y escribe la ruta completa de una carpeta
+que tenga `masm/MASM.EXE` y `masm/LINK.EXE`. Si la dejas vacía, se usan
+los incluidos.
+
 ## Requisitos
 
 - Linux (por ahora no funciona en Windows)
@@ -105,8 +121,6 @@ code --install-extension masm-dosbox-run-0.1.0.vsix
 ```
 
 ## Pendientes
-
-- [ ] Subrayar la línea del error en el editor
 - [ ] Soporte para Windows
 - [ ] aclarar que se tiene que instalar Dosbox de una forma o otra
 

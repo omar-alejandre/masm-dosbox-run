@@ -62,6 +62,7 @@ if [ "$orden" = "correr" ]; then
     fi
     if [ -f "$exe" ]; then
         echo "[3] $nombre.exe"
+        echo
         echo "Guardado en: $PWD/$salida"
     fi
 fi

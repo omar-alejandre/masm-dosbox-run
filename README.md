@@ -76,7 +76,7 @@ Copyright (C) Microsoft Corp 1983-1988.  All rights reserved.
 Guardado en: /home/omar/Documentos/ensamblador/output/suma
 ```
 
-### Si el código no cambió
+### Con cambios y sin cambios
 
 No vuelve a compilar, solo ejecuta el `.exe` que ya existe:
 

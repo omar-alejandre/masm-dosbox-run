@@ -37,7 +37,7 @@ else
     orden="prog.exe"
 fi
 
-dosbox -version | grep -m1 "DOSBox version"
+dosbox -version | grep -m1 "DOSBox version" | sed 's/, /\n/'
 
 dosbox -c "mount c \"$tmp\"" -c "mount d \"$herramientas\"" \
        -c 'set PATH=Z:\;D:\MASM;D:\TASM;D:\EXTRAS' -c "c:" -c "cls" -c "$orden" \
@@ -49,6 +49,8 @@ if [ "$orden" = "correr" ]; then
     [ -f "$tmp/PROG.EXE" ] && mv "$tmp/PROG.EXE" "$exe"
 
     # Repite aquí los pasos, con el nombre real del archivo
+    echo
+    echo "==============================="
     echo "Pasos para compilar el programa:"
     echo "[0] Programa: $PWD/$nombre.asm"
     echo "[1] masm $nombre.asm"
@@ -57,6 +59,10 @@ if [ "$orden" = "correr" ]; then
         echo
         echo "[2] link $nombre.obj"
         tr -d '\r' < "$tmp/LINK.TXT"
+    fi
+    if [ -f "$exe" ]; then
+        echo "[3] $nombre.exe"
+        echo "Guardado en: $PWD/$salida"
     fi
 fi
 rm -rf "$tmp"

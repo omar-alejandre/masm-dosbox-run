@@ -1,11 +1,19 @@
+@echo off
+cls
+echo [1] masm prog.asm;
 masm prog.asm;
-@if not exist prog.obj goto error
+if not exist prog.obj goto error
+echo.
+echo [2] link prog.obj;
 link prog.obj;
-@if not exist prog.exe goto error
+if not exist prog.exe goto error
+echo [3] prog.exe
 prog.exe
-@goto fin
+echo.
+goto fin
 :error
-@echo *** No compilo: revisa los errores de arriba ***
+echo.
+echo *** No compilo: revisa los errores de arriba ***
 :fin
 
 @REM @if exist output\%1\%1.obj del output\%1\%1.obj

@@ -160,6 +160,8 @@ code --install-extension masm-dosbox-run-0.0.9.vsix
 
 ## 📝 Pendientes
 - [ ] Soporte para Windows
+- [ ] Botón para depurar el programa
+- [ ] Soporte para TASM
 - [ ] aclarar que se tiene que instalar Dosbox de una forma o otra
 
 ## 🙌 Créditos

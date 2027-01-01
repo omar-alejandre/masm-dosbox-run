@@ -4,15 +4,15 @@
 </h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/VS%20Code-Extensi%C3%B3n-007ACC" alt="Extensión de VS Code">
-  <img src="https://img.shields.io/badge/MASM-5.10-8B1A1A" alt="MASM 5.10">
-  <img src="https://img.shields.io/badge/Intel-8086-7A4A5A" alt="Intel 8086">
-  <img src="https://img.shields.io/badge/DOSBox-0.74--3-C9A227" alt="DOSBox 0.74-3">
+  <img src="https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge" alt="Extensión de VS Code">
+  <img src="https://img.shields.io/badge/MASM%205.10-8B1A1A?style=for-the-badge" alt="MASM 5.10">
+  <img src="https://img.shields.io/badge/Intel%208086-7A4A5A?style=for-the-badge" alt="Intel 8086">
+  <img src="https://img.shields.io/badge/DOSBox%200.74--3-C9A227?style=for-the-badge&logoColor=black" alt="DOSBox 0.74-3">
   <br>
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript">
-  <img src="https://img.shields.io/badge/Bash-4EAA25?logo=gnubash&logoColor=white" alt="Bash">
-  <img src="https://img.shields.io/badge/Linux-CachyOS-1793D1?logo=linux&logoColor=white" alt="Linux">
-  <img src="https://img.shields.io/badge/Licencia-MIT-D4B106" alt="Licencia MIT">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white" alt="Bash">
+  <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux">
+  <img src="https://img.shields.io/badge/Licencia%20MIT-D4B106?style=for-the-badge" alt="Licencia MIT">
 </p>
 
 Extensión de VS Code para compilar y ejecutar programas en

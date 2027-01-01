@@ -2,13 +2,14 @@
   "name": "masm-dosbox-run",
   "displayName": "MASM DOSBox Run",
   "description": "Compila y ejecuta programas MASM en DOSBox con un clic",
-  "version": "0.0.9",
+  "version": "0.0.10",
   "icon": "img/icono-die.png",
   "publisher": "omar-alejandre",
   "license": "MIT",
   "repository": { "type": "git", "url": "https://github.com/omar-alejandre/masm-dosbox-run" },
   "engines": { "vscode": "^1.80.0" },
   "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
   "contributes": {
     "commands": [{
       "command": "masmDosbox.correr",
@@ -28,7 +29,7 @@
         "masmDosbox.herramientas": {
           "type": "string",
           "default": "",
-          "description": "Ruta completa de la carpeta que contiene MASM.EXE y LINK.EXE. Vacía usa los incluidos."
+          "description": "Ruta completa de la carpeta que contiene MASM.EXE y LINK.EXE. Si la dejas vacía, se usan los que trae la extensión."
         }
       }
     }

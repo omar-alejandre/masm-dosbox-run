@@ -33,8 +33,9 @@ Pero tenía dos problemas para mí:
 
 - No me dejaba a la mano el `.obj` y el `.exe`, y a veces el profesor
   me los pedía.
-- A veces dejaba de funcionar de la nada. Entonces me
-  tocaba abrir DOSBox y escribir los comandos a mano.
+- A veces dejaba de funcionar de la nada y sin mostrar ningún error.
+  Reinstalarla no servía, así que me tocaba abrir DOSBox y escribir los
+  comandos a mano.
 
 Ya no llevo la materia, pero me quedé con ganas de una extensión que:
 
@@ -42,6 +43,28 @@ Ya no llevo la materia, pero me quedé con ganas de una extensión que:
 - Me entregue el `.obj` y el `.exe`, porque también son útiles.
 - No esconda lo que pasa por debajo: qué comandos usa DOSBox para crear
   el `.obj` y el `.exe`, y cómo se ejecuta el programa.
+
+### 🔍 Qué pasaba en realidad con la extension [MASM/TASM](https://marketplace.visualstudio.com/items?itemName=xsro.masm-tasm)
+
+Cuando ya había terminado esta extensión, encontré la causa: no era la
+extensión, era **mi configuración**.
+
+VS Code guarda los ajustes de cada extensión en un archivo aparte, el
+`settings.json`. Cuando una extensión se actualiza, ese archivo no cambia:
+se queda con lo que ya tenía guardado de la versión anterior.
+
+Eso me pasó a mí: MASM/TASM se actualizó y cambió el formato de su
+configuración, pero mi `settings.json` seguía con el formato viejo. La
+versión nueva no lo entendía, y por eso no abría DOSBox.
+
+Por eso reinstalarla no servía: al desinstalar una extensión, VS Code no
+borra sus ajustes.
+
+**Si te pasa lo mismo:** abre Settings, busca `masmtasm.ASM.actions`, dale
+al engrane y elige **Reset Setting**. Luego recarga la ventana.
+
+MASM/TASM ya me funciona otra vez, y es buena opción si necesitas
+depurar o usar TASM.
 
 ## ✨ En qué me inspiré
 

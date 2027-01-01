@@ -7,14 +7,34 @@ function activate(context) {
   const errores = vscode.languages.createDiagnosticCollection('masm');
   context.subscriptions.push(errores);
 
+  // Muestra abajo qué MASM se está usando; al darle clic abre su opción
+  const barra = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left);
+  barra.command = {
+    title: 'Cambiar MASM',
+    command: 'workbench.action.openSettings',
+    arguments: ['masmDosbox']
+  };
+  const actualizarBarra = () => {
+    const editor = vscode.window.activeTextEditor;
+    if (!editor || !editor.document.fileName.endsWith('.asm')) return barra.hide();
+    const carpeta = carpetaMasm(context);
+    barra.text = `$(chip) ${versionMasm(carpeta)}`;
+    barra.tooltip = `MASM DOSBox Run usa: ${carpeta}`;
+    barra.show();
+  };
+  actualizarBarra();
+  context.subscriptions.push(
+    barra,
+    vscode.window.onDidChangeActiveTextEditor(actualizarBarra),
+    vscode.workspace.onDidChangeConfiguration(actualizarBarra)
+  );
+
   const comando = vscode.commands.registerCommand('masmDosbox.correr', async () => {
     const editor = vscode.window.activeTextEditor;
     if (!editor) return;
     const documento = editor.document;
 
-    // Usa la ruta de la configuración; si está vacía, las incluidas
-    const config = vscode.workspace.getConfiguration('masmDosbox').get('herramientas');
-    const herramientas = config || path.join(context.extensionPath, 'herramientas', 'masm');
+    const herramientas = carpetaMasm(context);
 
     // Guarda solo si hay cambios
     if (documento.isDirty) await documento.save();
@@ -41,6 +61,23 @@ function activate(context) {
     terminal.sendText(`bash "${script}" "${nombre}" "${herramientas}"`);
   });
   context.subscriptions.push(comando);
+}
+
+// Usa la ruta de la configuración; si está vacía, la incluida
+function carpetaMasm(context) {
+  const config = vscode.workspace.getConfiguration('masmDosbox').get('herramientas');
+  return config || path.join(context.extensionPath, 'herramientas', 'masm');
+}
+
+// Lee la versión que viene escrita dentro de MASM.EXE
+function versionMasm(carpeta) {
+  try {
+    const contenido = fs.readFileSync(path.join(carpeta, 'MASM.EXE'), 'latin1');
+    const version = contenido.match(/Macro Assembler Version ([0-9.]+)/);
+    return version ? `MASM ${version[1]}` : 'MASM';
+  } catch {
+    return 'MASM no encontrado';
+  }
 }
 
 // Mensajes de MASM más comunes, por su código

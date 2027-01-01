@@ -14,8 +14,20 @@ if [ ! -f "$nombre.asm" ]; then
     exit 1
 fi
 
-if [ ! -f "$herramientas/MASM.EXE" ]; then
-    echo "No encontre MASM.EXE en $herramientas"
+for archivo in MASM.EXE LINK.EXE; do
+    if [ ! -f "$herramientas/$archivo" ]; then
+        echo "No encontre $archivo en $herramientas"
+        exit 1
+    fi
+done
+
+# revisa si está instalado DOSBox, que es necesario para ejecutar MASM y LINK
+if ! command -v dosbox > /dev/null; then
+    echo "No encontre DOSBox. Instalalo con el gestor de paquetes de tu distribucion:"
+    echo
+    echo "  sudo pacman -S dosbox    # Arch, CachyOS, Manjaro"
+    echo "  sudo apt install dosbox  # Debian, Ubuntu, Mint"
+    echo "  etc"
     exit 1
 fi
 

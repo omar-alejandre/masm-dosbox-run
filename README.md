@@ -11,7 +11,7 @@
   <br>
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
   <img src="https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white" alt="Bash">
-  <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux">
+  <img src="https://img.shields.io/badge/Linux%20CachyOS-1793D1?style=for-the-badge&logo=linux&logoColor=white" alt="Linux CachyOS">
   <img src="https://img.shields.io/badge/Licencia%20MIT-D4B106?style=for-the-badge" alt="Licencia MIT">
 </p>
 

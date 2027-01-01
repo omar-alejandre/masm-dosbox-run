@@ -27,7 +27,7 @@ if ! command -v dosbox > /dev/null; then
     echo
     echo "  sudo pacman -S dosbox    # Arch, CachyOS, Manjaro"
     echo "  sudo apt install dosbox  # Debian, Ubuntu, Mint"
-    echo "  etc"
+    echo "  En otra distribucion, usa su gestor de paquetes."
     exit 1
 fi
 
